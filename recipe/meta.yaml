@@ -1,18 +1,18 @@
-{% set version = "3.6.5" %}
+{% set version = "4.1.0" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-covr
-  version: '{{ version|replace("-", "_") }}'
+  version: {{ version|replace("-", "_") }}
 
 source:
   url:
     - {{ cran_mirror }}/src/contrib/covr_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/covr/covr_{{ version }}.tar.gz
-  sha256: 20d3a98c1d751c68115e0dacd9ac46d83a112bbadf1f46da7c9672afee7e8986
+  sha256: 5dad4764e395bb01c5eead2584ae29a138fa05286c0af5bfe95b03220da24048
 
 build:
-  number: 1
+  number: 0
   rpaths:
     - lib/R/lib/
     - lib/
@@ -25,10 +25,13 @@ requirements:
   build:
     - cross-r-base {{ r_base }}  # [build_platform != target_platform]
     - r-cli                      # [build_platform != target_platform]
+    - r-curl                     # [build_platform != target_platform]
     - r-digest                   # [build_platform != target_platform]
-    - r-httr                     # [build_platform != target_platform]
+    - r-httr2                    # [build_platform != target_platform]
     - r-jsonlite                 # [build_platform != target_platform]
     - r-rex                      # [build_platform != target_platform]
+    - r-rlang                    # [build_platform != target_platform]
+    - r-sys                      # [build_platform != target_platform]
     - r-withr                    # [build_platform != target_platform]
     - r-yaml                     # [build_platform != target_platform]
     - {{ compiler('c') }}              # [not win]
@@ -44,20 +47,26 @@ requirements:
     - {{ posix }}zip               # [win]
   host:
     - r-base
-    - r-cli
+    - r-cli >=2.5.0
+    - r-curl
     - r-digest
-    - r-httr
+    - r-httr2 >=1.0.4
     - r-jsonlite
     - r-rex
+    - r-rlang
+    - r-sys >=3.0
     - r-withr >=1.0.2
     - r-yaml
   run:
     - r-base
-    - r-cli
+    - r-cli >=2.5.0
+    - r-curl
     - r-digest
-    - r-httr
+    - r-httr2 >=1.0.4
     - r-jsonlite
     - r-rex
+    - r-rlang
+    - r-sys >=3.0
     - r-withr >=1.0.2
     - r-yaml
 
@@ -69,8 +78,8 @@ test:
 about:
   home: https://github.com/r-lib/covr
   license: MIT
-  summary: Track and report code coverage for your package and (optionally) upload the results to a coverage service like 'Codecov' <http://codecov.io> or 'Coveralls' <http://coveralls.io>. Code coverage is a measure of the amount of code being exercised by a set of tests. It is an indirect measure of test quality and completeness.
-    This package is compatible with any testing methodology or framework and tracks coverage of both R code and compiled C/C++/FORTRAN code.
+  summary: Track and report code coverage for your package and (optionally) upload the results to a coverage service like 'Codecov' <http://codecov.io> or 'Coveralls' <http://coveralls.io>. Code coverage is a measure of the amount of code being exercised by a set of tests. It is an indirect measure of test quality and 
+    completeness. This package is compatible with any testing methodology or framework and tracks coverage of both R code and compiled C/C++/FORTRAN code.
   license_family: MIT
   license_file:
     - {{ environ["PREFIX"] }}/lib/R/share/licenses/MIT
